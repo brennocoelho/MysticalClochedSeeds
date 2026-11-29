@@ -4,7 +4,8 @@
   "package": "com.doncoelho.mysticalclochedseeds.mixin",
   "compatibilityLevel": "JAVA_21",
   "mixins": [
-    "MysticalCropBlockMixin"
+    "MysticalCropBlockMixin",
+    "ClocheReloadCacheMixin"
   ],
   "injectors": {
     "defaultRequire": 1

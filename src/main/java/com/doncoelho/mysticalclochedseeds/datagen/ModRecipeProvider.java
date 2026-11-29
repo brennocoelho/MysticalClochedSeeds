@@ -35,12 +35,9 @@ public class ModRecipeProvider extends RecipeProvider {
 
     private static final Logger LOGGER = LogUtils.getLogger();
 
-
-
-
-
     private static final ResourceLocation FERTILIZED_ESSENCE_ID =
             ResourceLocation.fromNamespaceAndPath("mysticalagriculture", "fertilized_essence");
+
     private static final ResourceLocation INFERIUM_CROP_ID =
             ResourceLocation.fromNamespaceAndPath("mysticalagriculture", "inferium");
 
