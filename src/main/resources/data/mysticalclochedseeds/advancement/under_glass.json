@@ -1,0 +1,23 @@
+{
+  "parent": "mysticalclochedseeds:root",
+  "display": {
+    "icon": {
+      "id": "immersiveengineering:cloche"
+    },
+    "title": {
+      "text": "Under Glass"
+    },
+    "description": {
+      "text": "Bring Mystical Agriculture into the industrial age."
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "configure_cloche": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

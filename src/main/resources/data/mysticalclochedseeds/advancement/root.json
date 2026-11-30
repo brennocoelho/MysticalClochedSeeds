@@ -1,0 +1,23 @@
+{
+  "display": {
+    "icon": {
+      "id": "mysticalagriculture:inferium_seeds"
+    },
+    "title": {
+      "text": "Mystical Cloched Seeds"
+    },
+    "description": {
+      "text": "Industrial cultivation meets mystical agriculture."
+    },
+    "frame": "task",
+    "show_toast": false,
+    "announce_to_chat": false,
+    "hidden": false,
+    "background": "mysticalclochedseeds:textures/block/dragon_egg_cruxed_farmland_moist.png"
+  },
+  "criteria": {
+    "root": {
+      "trigger": "minecraft:tick"
+    }
+  }
+}
