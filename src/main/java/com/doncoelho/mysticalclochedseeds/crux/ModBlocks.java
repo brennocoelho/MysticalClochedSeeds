@@ -5,6 +5,8 @@ import com.doncoelho.mysticalclochedseeds.MysticalClochedSeeds;
 
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockBehaviour;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.Rarity;
 
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.ModList;
@@ -58,7 +60,10 @@ public final class ModBlocks {
 
             CRUXED_FARMLANDS.put(type, block);
 
-            ITEMS.registerSimpleBlockItem(block);
+            ITEMS.registerSimpleBlockItem(
+                    block,
+                    new Item.Properties().rarity(Rarity.EPIC)
+            );
         }
 
         if (CRUXED_FARMLANDS.isEmpty()) {

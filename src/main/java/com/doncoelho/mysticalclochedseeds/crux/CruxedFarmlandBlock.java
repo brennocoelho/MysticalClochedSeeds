@@ -11,6 +11,13 @@ import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.tags.FluidTags;
 import net.minecraft.world.level.LevelReader;
+import net.minecraft.ChatFormatting;
+import net.minecraft.network.chat.Component;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.TooltipFlag;
+
+import java.util.List;
 
 public class CruxedFarmlandBlock extends FarmBlock {
 
@@ -89,5 +96,39 @@ public class CruxedFarmlandBlock extends FarmBlock {
         }
 
         return false;
+    }
+
+    @Override
+    public void appendHoverText(
+            ItemStack stack,
+            Item.TooltipContext context,
+            List<Component> tooltip,
+            TooltipFlag flag
+    ) {
+        super.appendHoverText(stack, context, tooltip, flag);
+
+        tooltip.add(
+                Component.translatable(
+                        "tooltip.mysticalclochedseeds.tier", 6
+                ).withStyle(ChatFormatting.DARK_PURPLE)
+        );
+
+        tooltip.add(
+                Component.translatable(
+                        this.getDescriptionId() + ".tooltip"
+                ).withStyle(ChatFormatting.GRAY)
+        );
+
+        tooltip.add(
+                Component.translatable(
+                        "tooltip.mysticalclochedseeds.crux_replacement"
+                ).withStyle(ChatFormatting.GRAY)
+        );
+
+        tooltip.add(
+                Component.translatable(
+                        "tooltip.mysticalclochedseeds.farmland_resistance"
+                ).withStyle(ChatFormatting.GRAY)
+        );
     }
 }

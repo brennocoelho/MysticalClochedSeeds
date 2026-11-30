@@ -5,5 +5,16 @@
   "block.mysticalclochedseeds.gaia_spirit_cruxed_farmland": "Terra Cultivável Cruxada de Espírito de Gaia",
   "block.mysticalclochedseeds.awakened_draconium_cruxed_farmland": "Terra Cultivável Cruxada de Dracônio Desperto",
   "block.mysticalclochedseeds.neutronium_cruxed_farmland": "Terra Cultivável Cruxada de Neutrônio",
-  "block.mysticalclochedseeds.nitro_crystal_cruxed_farmland": "Terra Cultivável Cruxada de Cristal de Nitro"
+  "block.mysticalclochedseeds.nitro_crystal_cruxed_farmland": "Terra Cultivável Cruxada de Cristal de Nitro",
+
+  "tooltip.mysticalclochedseeds.tier": "Tier %s",
+  "tooltip.mysticalclochedseeds.crux_replacement": "Substitui o Crux exigido pela cultura.",
+  "tooltip.mysticalclochedseeds.farmland_resistance": "Resistente ao pisoteamento e à desidratação.",
+
+  "block.mysticalclochedseeds.nether_star_cruxed_farmland.tooltip": "Especializada em Sementes de Estrela do Nether.",
+  "block.mysticalclochedseeds.dragon_egg_cruxed_farmland.tooltip": "Especializada em Sementes de Ovo de Dragão.",
+  "block.mysticalclochedseeds.gaia_spirit_cruxed_farmland.tooltip": "Especializada em Sementes de Espírito de Gaia.",
+  "block.mysticalclochedseeds.awakened_draconium_cruxed_farmland.tooltip": "Especializada em Sementes de Dracônio Desperto.",
+  "block.mysticalclochedseeds.neutronium_cruxed_farmland.tooltip": "Especializada em Sementes de Neutrônio.",
+  "block.mysticalclochedseeds.nitro_crystal_cruxed_farmland.tooltip": "Especializada em Sementes de Cristal de Nitro."
 }

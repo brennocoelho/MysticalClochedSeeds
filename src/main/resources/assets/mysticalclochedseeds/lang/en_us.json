@@ -5,5 +5,16 @@
   "block.mysticalclochedseeds.gaia_spirit_cruxed_farmland": "Gaia Spirit Cruxed Farmland",
   "block.mysticalclochedseeds.awakened_draconium_cruxed_farmland": "Awakened Draconium Cruxed Farmland",
   "block.mysticalclochedseeds.neutronium_cruxed_farmland": "Neutronium Cruxed Farmland",
-  "block.mysticalclochedseeds.nitro_crystal_cruxed_farmland": "Nitro Crystal Cruxed Farmland"
+  "block.mysticalclochedseeds.nitro_crystal_cruxed_farmland": "Nitro Crystal Cruxed Farmland",
+
+  "tooltip.mysticalclochedseeds.tier": "Tier %s",
+  "tooltip.mysticalclochedseeds.crux_replacement": "Replaces the required crop crux.",
+  "tooltip.mysticalclochedseeds.farmland_resistance": "Resistant to trampling and dehydration.",
+
+  "block.mysticalclochedseeds.nether_star_cruxed_farmland.tooltip": "Specialized for Nether Star Seeds.",
+  "block.mysticalclochedseeds.dragon_egg_cruxed_farmland.tooltip": "Specialized for Dragon Egg Seeds.",
+  "block.mysticalclochedseeds.gaia_spirit_cruxed_farmland.tooltip": "Specialized for Gaia Spirit Seeds.",
+  "block.mysticalclochedseeds.awakened_draconium_cruxed_farmland.tooltip": "Specialized for Awakened Draconium Seeds.",
+  "block.mysticalclochedseeds.neutronium_cruxed_farmland.tooltip": "Specialized for Neutronium Seeds.",
+  "block.mysticalclochedseeds.nitro_crystal_cruxed_farmland.tooltip": "Specialized for Nitro Crystal Seeds."
 }
