@@ -43,11 +43,15 @@ public final class RecipeCatalogDiagnostics {
         var crops = cropSeeds();
         Map<String, Integer> byNamespace = new TreeMap<>();
         Map<Integer, Integer> byTier = new TreeMap<>();
-        int mcs = 0, unknown = 0, mixed = 0;
+        int mcs = 0, regular = 0, unknown = 0, mixed = 0;
         for (var holder : all) {
             byNamespace.merge(holder.id().getNamespace(), 1, Integer::sum);
             if (!isMcs(holder)) continue;
             mcs++;
+            if (RegularCropRecipes.isRegular(holder.id())) {
+                regular++;
+                continue;
+            }
             Set<Integer> tiers = tiers(recipe(holder), crops);
             if (tiers.isEmpty()) unknown++;
             else if (tiers.size() > 1) mixed++;
@@ -61,6 +65,7 @@ public final class RecipeCatalogDiagnostics {
             LOGGER.info("[MCS-DIAG][{}] Crop tier={} | recipes={} | configuredBaseEssence={}",
                     stage, tier, byTier.getOrDefault(tier, 0), MCSConfig.ESSENCE_DROPS_BY_TIER[tier - 1].get());
         }
+        LOGGER.info("[MCS-DIAG][{}] Regular crop recipes={}", stage, regular);
         LOGGER.info("[MCS-DIAG][{}] Unclassified recipes={} | multiTierRecipes={}", stage, unknown, mixed);
         return mcs;
     }
@@ -83,11 +88,26 @@ public final class RecipeCatalogDiagnostics {
         var crops = cropSeeds();
         int count = 0;
         for (var holder : recipes(server)) {
-            if (!isMcs(holder) || !tiers(recipe(holder), crops).contains(tier)) continue;
+            if (!isMcs(holder) || RegularCropRecipes.isRegular(holder.id())
+                    || !tiers(recipe(holder), crops).contains(tier)) continue;
             dumpRecipe(stage, holder, crops);
             count++;
         }
         LOGGER.info("[MCS-DIAG][{}] Crop tier={} | recipesLogged={}", stage, tier, count);
+        return count;
+    }
+
+    public static int dumpRegular(MinecraftServer server) {
+        String stage = "MANUAL-RECIPES-REGULAR";
+        RecipeDiagnostics.logConfig(stage);
+        var crops = cropSeeds();
+        int count = 0;
+        for (var holder : recipes(server)) {
+            if (!RegularCropRecipes.isRegular(holder.id())) continue;
+            dumpRecipe(stage, holder, crops);
+            count++;
+        }
+        LOGGER.info("[MCS-DIAG][{}] Regular recipes logged={}", stage, count);
         return count;
     }
 
@@ -167,7 +187,7 @@ public final class RecipeCatalogDiagnostics {
     private static void dumpRecipe(String stage, RecipeHolder<?> holder, List<CropSeed> crops) {
         var recipe = recipe(holder);
         LOGGER.info("[MCS-DIAG][{}] Recipe: id={} | cropTiers={} | declaredTime={} | seed={} | soil={} | fluid={}",
-                stage, holder.id(), tiers(recipe, crops), recipe.time,
+                stage, holder.id(), RegularCropRecipes.isRegular(holder.id()) ? "REGULAR" : tiers(recipe, crops), recipe.time,
                 Arrays.toString(recipe.seed.getItems()), Arrays.toString(recipe.soil.getItems()),
                 Arrays.toString(recipe.requiredFluid.getStacks()));
         RecipeDiagnostics.logOutputs(stage, recipe);

@@ -121,6 +121,9 @@ public final class RecipeDiagnostics {
     static void logConfig(String stage) {
         LOGGER.info("[MCS-DIAG][{}] baseGrowthTime={} | overrideEssenceDrops={}",
                 stage, MCSConfig.BASE_GROWTH_TIME.get(), MCSConfig.OVERRIDE_ESSENCE_DROPS.get());
+        LOGGER.info("[MCS-DIAG][{}] regularCropsEnabled={} | batchIncrease={} | efficiencyPerTier={}",
+                stage, MCSConfig.ENABLE_REGULAR_CROPS.get(), MCSConfig.BATCH_MULTIPLIER_PER_TIER.get(),
+                MCSConfig.EFFICIENCY_BONUS_PER_TIER.get());
     }
 
     private static void dumpCloche(
@@ -142,7 +145,8 @@ public final class RecipeDiagnostics {
 
         LOGGER.info("[MCS-DIAG][{}] Cloche={} seed={} soil={} fluid={}",
                 stage, master.getBlockPos(), seed.getItem(), soil.getItem(), fluid);
-        logTiers(stage, seed, soil);
+        boolean regular = matches.stream().anyMatch(holder -> RegularCropRecipes.isRegular(holder.id()));
+        logTiers(stage, seed, soil, regular);
         LOGGER.info("[MCS-DIAG][{}] Resolved cache: time={} ref={}",
                 stage, cached == null ? "NONE" : cached.getTime(seed, soil), ref(cached));
         LOGGER.info("[MCS-DIAG][{}] Matching recipes={} | cachePresentInManager={} | cacheMatchesInputs={}",
@@ -176,7 +180,7 @@ public final class RecipeDiagnostics {
         }
     }
 
-    private static void logTiers(String stage, ItemStack seed, ItemStack soil) {
+    private static void logTiers(String stage, ItemStack seed, ItemStack soil, boolean regular) {
         int cropTier = -1;
         if (!seed.isEmpty()) {
             for (var crop : MysticalAgricultureAPI.getCropRegistry().getCrops()) {
@@ -208,8 +212,8 @@ public final class RecipeDiagnostics {
                 ? String.valueOf(MCSConfig.ESSENCE_DROPS_BY_TIER[cropTier - 1].get())
                 : "UNKNOWN";
         LOGGER.info("[MCS-DIAG][{}] Crop tier={} | Farmland tier={} | configuredBaseEssence={}",
-                stage, cropTier < 0 ? "UNKNOWN" : cropTier,
-                farmlandTier < 0 ? "UNKNOWN" : farmlandTier, configuredBase);
+                stage, regular ? "REGULAR" : cropTier < 0 ? "UNKNOWN" : cropTier,
+                farmlandTier < 0 ? "UNKNOWN" : farmlandTier, regular ? "N/A" : configuredBase);
     }
 
     private static String ref(Object object) {
