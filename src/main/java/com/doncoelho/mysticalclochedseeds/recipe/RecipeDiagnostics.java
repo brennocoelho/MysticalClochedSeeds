@@ -112,13 +112,13 @@ public final class RecipeDiagnostics {
         return cloches.size();
     }
 
-    private static List<RecipeHolder<?>> clocheRecipes(MinecraftServer server) {
+    static List<RecipeHolder<?>> clocheRecipes(MinecraftServer server) {
         return server.getRecipeManager().getRecipes().stream()
                 .filter(holder -> holder.value() instanceof ClocheRecipe)
                 .toList();
     }
 
-    private static void logConfig(String stage) {
+    static void logConfig(String stage) {
         LOGGER.info("[MCS-DIAG][{}] baseGrowthTime={} | overrideEssenceDrops={}",
                 stage, MCSConfig.BASE_GROWTH_TIME.get(), MCSConfig.OVERRIDE_ESSENCE_DROPS.get());
     }
@@ -166,7 +166,7 @@ public final class RecipeDiagnostics {
         }
     }
 
-    private static void logOutputs(String stage, ClocheRecipe recipe) {
+    static void logOutputs(String stage, ClocheRecipe recipe) {
         // Inspect the definitions, not getOutputs(), which rolls the output chances.
         for (var output : recipe.outputs) {
             ItemStack stack = output.stack().get();

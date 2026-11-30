@@ -9,9 +9,7 @@ import com.doncoelho.mysticalclochedseeds.recipe.ServerRecipeUpdater;
 
 import com.doncoelho.mysticalclochedseeds.recipe.RecipeDiagnostics;
 
-import net.minecraft.commands.Commands;
-import net.minecraft.commands.arguments.coordinates.BlockPosArgument;
-import net.minecraft.network.chat.Component;
+import com.doncoelho.mysticalclochedseeds.command.MCSDebugCommand;
 
 import net.neoforged.neoforge.event.RegisterCommandsEvent;
 import net.neoforged.neoforge.event.OnDatapackSyncEvent;
@@ -110,48 +108,7 @@ public class MysticalClochedSeeds
 
     @SubscribeEvent
     public void onRegisterCommands(RegisterCommandsEvent event) {
-        event.getDispatcher().register(
-                Commands.literal("mcsdebug")
-                        .requires(source -> source.hasPermission(2))
-                        .executes(context -> {
-                            var source = context.getSource();
-                            var player = source.getPlayerOrException();
-                            int count = RecipeDiagnostics.dumpChunk(
-                                    player.serverLevel(), player.chunkPosition(), "MANUAL-CHUNK"
-                            );
-                            if (count < 0) {
-                                source.sendFailure(Component.literal("[MCS] Chunk is not loaded."));
-                                return 0;
-                            }
-                            source.sendSuccess(() -> Component.literal(
-                                    "[MCS] Garden Cloches diagnosed: " + count + ". See server log."
-                            ), false);
-                            return count;
-                        })
-                        .then(Commands.literal("recipes").executes(context -> {
-                            var source = context.getSource();
-                            RecipeDiagnostics.dump(source.getServer(), source.getLevel(), null, "MANUAL");
-                            source.sendSuccess(() -> Component.literal(
-                                    "[MCS] Recipe diagnostic logged."
-                            ), false);
-                            return 1;
-                        }))
-                        .then(Commands.argument("pos", BlockPosArgument.blockPos()).executes(context -> {
-                            var source = context.getSource();
-                            var position = BlockPosArgument.getLoadedBlockPos(context, "pos");
-                            boolean diagnosed = RecipeDiagnostics.dump(
-                                    source.getServer(), source.getLevel(), position, "MANUAL-CLOCHE"
-                            );
-                            if (!diagnosed) {
-                                source.sendFailure(Component.literal("[MCS] No valid Garden Cloche at that position."));
-                                return 0;
-                            }
-                            source.sendSuccess(() -> Component.literal(
-                                    "[MCS] Cloche diagnostic logged."
-                            ), false);
-                            return 1;
-                        }))
-        );
+        MCSDebugCommand.register(event.getDispatcher());
     }
 
     @SubscribeEvent
