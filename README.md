@@ -5,28 +5,41 @@
 ![Mod Loader](https://img.shields.io/badge/Mod%20Loader-NeoForge-EA5B23)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
-**Grow Mystical Agriculture crops in the Immersive Engineering Garden Cloche — now with optional Tier 6 compatibility.**
+**Mystical and intensive cultivation in the Immersive Engineering Garden Cloche.**
 
-Mystical Cloched Seeds is a compatibility addon for **Minecraft 1.21.1 (NeoForge)**. It adds Garden Cloche recipes for Mystical Agriculture seeds, supports multiple farmland tiers, and adjusts growth times and harvest rewards according to seed and soil tiers.
-
-With **Mystical Agradditions** installed, the addon also supports **Insanium Farmland** for Tier 1–5 crops and introduces six specialized **Cruxed Farmlands** for Tier 6 crops. Mystical Agradditions is fully optional: the base Garden Cloche recipes continue to work without it.
+Mystical Cloched Seeds (MCS) is a compatibility addon for Minecraft 1.21.1 (NeoForge), connecting Mystical Agriculture and Immersive Engineering through configurable industrial cultivation. Mystical Agradditions is optional.
 
 ## Features
 
-### Garden Cloche compatibility
+### Mystical Cultivation
 
-- **Flexible soil selection:** grow supported Mystical Agriculture seeds using **Dirt** or **Inferium, Prudentium, Tertium, Imperium, and Supremium Farmland**.
-- **Tier-aware growth:** growth time changes according to the difference between seed tier and soil tier. Lower-tier soil is slower; matching or higher-tier Essence Farmland improves growth time.
-- **Bonus seed drops:** Essence Farmland can produce an additional seed, with a higher chance when farmland and crop tiers match. Tier 6 crops do not receive secondary seed drops.
-- **Fertilized Essence:** compatible crops have a chance to produce Fertilized Essence.
-- **Inferium yield bonuses:** higher-tier farmland can increase Inferium Essence output.
-- **Insanium Farmland (optional):** when Mystical Agradditions is installed, Tier 1–5 crops gain Garden Cloche recipes using Insanium Farmland.
+- Grow supported Mystical Agriculture crops on Dirt and Inferium through Supremium Farmland, with optional Insanium Farmland for Tier 1–5 crops.
+- Matching and higher-tier soils reduce growth time; lower-tier soils increase it.
+- Essence Farmlands enable configurable secondary seed chances, respecting MA's secondary seed setting. Dirt and Tier 6 crops do not produce extra MA seeds.
+- Configurable essence outputs and Fertilized Essence chances, including an Inferium yield bonus on higher-tier soil.
+- Runtime recipe balance at server startup and global datapack reload.
 
-Garden Cloche compatibility recipes are generated from Mystical Agriculture's crop registry and use the addon's tier-based calculations.
+### Intensive Cultivation
 
-### Tier 6 crops and Cruxed Farmland (optional)
+Grow wheat, carrots, potatoes, beetroot, pumpkins, melons, torchflowers, pitcher plants and Industrial Hemp on Essence Farmlands. Higher-tier soils produce larger batches in longer cycles, with modest incremental efficiency gains. Original IE recipes remain unchanged.
 
-Six specialized Cruxed Farmlands allow their corresponding Tier 6 crops to grow in the Garden Cloche and in the world **without requiring a separate Crux block underneath the farmland**.
+Default balance uses `batch = 1 + tier`, `throughput = 1 + 0.10 × tier`, and `time = round(original time × batch / throughput)`.
+
+| Soil | Batch | Relative cycle time | Theoretical throughput |
+| --- | ---: | ---: | ---: |
+| Dirt (IE original) | 1× | 1.00× | 100% |
+| Inferium | 2× | 1.82× | 110% |
+| Prudentium | 3× | 2.50× | 120% |
+| Tertium | 4× | 3.08× | 130% |
+| Imperium | 5× | 3.57× | 140% |
+| Supremium | 6× | 4.00× | 150% |
+| Insanium (optional) | 7× | 4.38× | 160% |
+
+Secondary output expectations are multiplied by the batch size. The integer portion is guaranteed, and the fractional portion is the chance of one additional item. This preserves expected yield, not the original random distribution. MCS adds no Fertilized Essence to regular crops. Cruxed Farmlands are excluded from Intensive Cultivation.
+
+Actual production depends on IE growth modifiers, energy, fluid, fertilizer and output space. Longer cycles require sustained operation. Recipes are derived from the loaded IE originals, retaining seed ingredients, render functions and fluid requirements. Missing or incompatible sources and oversized outputs are skipped with warnings. The `mysticalclochedseeds:regular/` recipe ID prefix is reserved for runtime generation.
+
+### Tier 6 crops and Cruxed Farmlands (optional)
 
 | Cruxed Farmland | Additional mod required |
 | --- | --- |
@@ -37,116 +50,147 @@ Six specialized Cruxed Farmlands allow their corresponding Tier 6 crops to grow 
 | Neutronium | Avaritia |
 | Nitro Crystal | Powah |
 
-**Mystical Agradditions is required for all six integrations.** Additional farmlands, items, Creative Tab entries, and recipes are enabled only when their relevant mods are installed. Without Mystical Agradditions, none of the six Cruxed Farmlands is registered.
+All six require Mystical Agradditions. Only available integrations register blocks, items and recipes. Each is crafted in the Mystical Agriculture Awakening Altar using its corresponding Crux, four Supremium Farmlands and Insanium Essence (16 in each of four Essence Vessels).
 
-Each Cruxed Farmland:
+Cruxed Farmlands support the matching Tier 6 crop in the Garden Cloche and replace the separate Crux requirement in the world, while preserving other native crop checks. The original farmland-and-Crux arrangement still works. Each block has original assets, Epic rarity and localized English/Portuguese tooltips. The soil resists trampling and does not revert to dirt when dry; moisture can still decrease.
 
-- Is crafted through the **Mystical Agriculture Awakening Altar**, using the corresponding Crux, four Supremium Farmlands, and Insanium Essence in four Essence Vessels (16 per vessel).
-- Acts as the matching Tier 6 crop's Garden Cloche soil.
-- Supports natural crop growth without the separate Crux-block requirement; the crop's other native growth checks remain in effect.
-- Has its own block and item assets.
+### Advancements
 
-The special farmland must match the crop. An unrelated Cruxed Farmland does not satisfy the crop's requirement. The original farmland-and-Crux arrangement remains supported.
+- **Under Glass:** configure a compatible MCS seed/soil combination while a Garden Cloche menu is open.
+- **Awakened Earth:** obtain a Cruxed Farmland (requires Mystical Agradditions).
+- Custom advancement tab background inspired by Dragon Egg Cruxed Farmland.
+
+## Configuration
+
+The common configuration is `config/mysticalclochedseeds-common.toml`. Default values:
+
+```toml
+[cloche]
+baseGrowthTime = 1200
+sameTierSeedChance = 0.20
+otherTierSeedChance = 0.10
+fertilizedEssenceChance = 0.10
+
+[essenceOutputs]
+overrideEssenceDrops = true
+tier1 = 1
+tier2 = 1
+tier3 = 1
+tier4 = 1
+tier5 = 1
+tier6 = 1
+
+[regularCrops]
+enableEssenceFarmlandCompatibility = true
+batchMultiplierPerTier = 1
+efficiencyBonusPerTier = 0.10
+
+[diagnostics]
+debugLogging = false
+```
+
+After configuration changes are loaded, run `/reload` or restart the server to rebuild recipes. `overrideEssenceDrops = false` preserves loaded essence outputs, while managed growth and drop chances remain active. Regular crop settings are independent: batch increase accepts 1–3, efficiency bonus accepts 0.0–0.20, and disabling compatibility removes generated regular recipes. Higher custom multipliers can cause recipes to be skipped when outputs exceed stack or entry limits.
+
+### Diagnostics
+
+Commands require permission level 2 and write to the game/server log. Automatic startup/reload diagnostics are disabled by default.
+
+| Command | Purpose |
+| --- | --- |
+| `/mcsdebug` | Inspect Garden Cloches in the player's loaded chunk |
+| `/mcsdebug <x> <y> <z>` | Inspect a specific loaded Cloche |
+| `/mcsdebug recipes` | Summarize loaded recipes |
+| `/mcsdebug recipes <recipe_id>` | Inspect a recipe definition |
+| `/mcsdebug recipes tier <1-6>` | List Mystical crop recipes by tier |
+| `/mcsdebug recipes regular` | List Intensive Cultivation recipes |
+| `/mcsdebug recipes all` | List all MCS Cloche recipes |
+| `/mcsdebug recipes conflicts` | Detect overlapping recipe ingredient examples |
+
+Diagnostics are read-only and do not choose recipe priority. Conflict checks may not exhaust custom ingredient predicates. IE remains responsible for recipe selection.
 
 ## Requirements
 
 | Component | Requirement |
 | --- | --- |
-| Minecraft | **1.21.1** |
-| Mod loader | **NeoForge 21.1.240+** |
-| Immersive Engineering | **12.4.2+** |
-| Mystical Agriculture | **8.0.16+** |
-| Cucumber Library | Required by Mystical Agriculture; use a compatible version *(8.0.12 in the current development setup)* |
-| Mystical Agradditions | **8.0.14+** *(optional)* |
-| Java | **21** |
+| Minecraft | 1.21.1 |
+| NeoForge | 21.1.240+ |
+| Immersive Engineering | 12.4.2+ |
+| Mystical Agriculture | 8.0.16+ |
+| Cucumber Library | Compatible version (8.0.12 in development) |
+| Mystical Agradditions | 8.0.14+ (optional) |
+| Java | 21 |
 
-> This is an **addon**, not a standalone mod. Immersive Engineering and Mystical Agriculture are required.
+**Compatibility warning:** Do not install alongside Mystical Engineering; overlapping recipes may conflict.
 
-> **Compatibility warning:** Mystical Cloched Seeds is incompatible with **Mystical Engineering**. Both mods provide Garden Cloche recipes for Mystical Agriculture crops, which may conflict. Install only one of them.
-
-> **Beta testing note:** The project has been tested with and without Mystical Agradditions using the dependency versions listed in `gradle.properties`. Compatibility with Mystical Agriculture's newer `requiresEffectiveFarmland = true` setting has not yet been verified.
+Testing is focused on the listed development versions. Dedicated-server operation, newer MA settings such as `requiresEffectiveFarmland = true`, and extreme configurations have not been verified for 1.2.0.
 
 ## Installation
 
-1. Install **Minecraft 1.21.1** with a compatible version of **NeoForge**.
-2. Install [Immersive Engineering](https://www.curseforge.com/minecraft/mc-mods/immersive-engineering), [Mystical Agriculture](https://www.curseforge.com/minecraft/mc-mods/mystical-agriculture), and its required [Cucumber Library](https://www.curseforge.com/minecraft/mc-mods/cucumber).
-3. Optionally install [Mystical Agradditions](https://www.curseforge.com/minecraft/mc-mods/mystical-agradditions) and any additional integration mods you want to use.
-4. Place the **Mystical Cloched Seeds** `.jar` in your Minecraft `mods` folder.
-5. Launch the game and use compatible seeds and farmland in the **Garden Cloche**.
+1. Install Minecraft 1.21.1 and NeoForge.
+2. Install [Immersive Engineering](https://www.curseforge.com/minecraft/mc-mods/immersive-engineering), [Mystical Agriculture](https://www.curseforge.com/minecraft/mc-mods/mystical-agriculture) and [Cucumber Library](https://www.curseforge.com/minecraft/mc-mods/cucumber).
+3. Optionally install [Mystical Agradditions](https://www.curseforge.com/minecraft/mc-mods/mystical-agradditions) and supported integration mods.
+4. Place the MCS JAR in the `mods` folder and launch the game.
 
-### Building from source
-
-This project uses **Java 21** and the Gradle wrapper.
+## Building from source
 
 ```bash
 git clone https://github.com/brennocoelho/MysticalClochedSeeds.git
 cd MysticalClochedSeeds
-./gradlew build
+./gradlew clean build
 ```
 
-On Windows, use `gradlew.bat build`. The resulting JAR is placed in `build/libs/`.
+On Windows use `gradlew.bat clean build`. The JAR is in `build/libs/`. Use Java 21.
 
-To launch a development client **without** Mystical Agradditions:
+To launch a development client without Mystical Agradditions:
 
 ```powershell
 .\gradlew.bat runClient -PwithoutAgradditions=true
 ```
 
-This flag affects the local development runtime only; it does not change the published JAR.
+This flag affects only the local development runtime, not the published JAR.
 
 ## Changelog
 
-See [CHANGELOG.md](CHANGELOG.md) for release history, including the Tier 6 beta changes.
+See [CHANGELOG.md](CHANGELOG.md).
 
-## Roadmap / To-Do
+## Roadmap
 
-### Texture Rendering & Asset Replacement
-
-- [x] **Initial Essence Farmland rendering** — Added colored farmland textures for Garden Cloches.
-- [x] **Original texture replacement** — Replaced the five Minecraft-derived farmland textures with original 16×16 pixel-art assets.
-- [ ] **Repository and release cleanup** — Review and remediate historical commits and distributed artifacts containing Minecraft-derived textures.
-- [ ] **Dynamic farmland tinting** — Reproduce Mystical Agriculture's runtime tinting using existing farmland textures without redistributing them.
-- [ ] **Temporary asset removal** — Remove separately colored farmland PNGs once dynamic rendering is stable.
-
-### Mod Compatibility
-
-- [x] **Initial Mystical Agradditions support** — Insanium Farmland recipes for Tier 1–5 crops.
-- [x] **Insanium Farmland rendering** — Added an original 16×16 Garden Cloche texture.
-- [x] **Tier 6 crop compatibility** — Added six Cruxed Farmlands, Garden Cloche recipes, and Awakening Altar crafting recipes.
-- [x] **Optional-content registration** — Register Cruxed Farmlands only when the required mods are loaded.
-- [ ] **Custom crafting effects** — Consider unique animations, particles, and sounds for Cruxed Farmland crafting.
-- [ ] **Expanded compatibility testing** — Validate newer Mystical Agriculture settings and dedicated-server environments.
-
-### Farmland Texture Rendering
-
-The addon includes original 16×16 pixel-art textures representing the Essence Farmland tiers. These replace earlier Minecraft-derived farmland assets while preserving a look consistent with Mystical Agriculture.
-
-A future improvement is to reproduce Mystical Agriculture's dynamic tinting system by referencing existing farmland textures at runtime, reducing the need to ship separate pre-colored PNG files. Farmland rendering is visual only and does not affect recipe balance or crop growth calculations.
+- [x] Original 16×16 Essence Farmland textures, replacing earlier Minecraft-derived textures.
+- [x] Optional Insanium and Tier 6 Cruxed Farmland integration.
+- [x] Configurable runtime balance and recipe diagnostics.
+- [x] Advancements, Epic rarity and localized tooltips.
+- [x] Intensive Cultivation.
+- [ ] Separate diagnostic report export.
+- [ ] Repository and release cleanup of historical Minecraft-derived assets.
+- [ ] Dynamic farmland tinting and removal of redundant temporary textures.
+- [ ] Custom crafting effects.
+- [ ] Expanded compatibility testing and dedicated-server environments.
 
 ## Contributing
 
-Bug reports, feature requests, and contributions are welcome! [Open an issue](https://github.com/brennocoelho/MysticalClochedSeeds/issues) or [submit a pull request](https://github.com/brennocoelho/MysticalClochedSeeds/pulls).
+Bug reports, feature requests and contributions are welcome. [Open an issue](https://github.com/brennocoelho/MysticalClochedSeeds/issues) or [submit a pull request](https://github.com/brennocoelho/MysticalClochedSeeds/pulls).
 
 ## Credits & Attribution
 
-Mystical Cloched Seeds is based on [Mystical Engineering](https://github.com/DragonBlak/Mystical-Engineering) by **DragonBlak** ([CurseForge page](https://www.curseforge.com/minecraft/mc-mods/mystical-engineering)), which originally introduced Mystical Agriculture compatibility for the Immersive Engineering Garden Cloche.
+Compatibility between Mystical Agriculture and Immersive Engineering's Garden Cloche has a long history within the Minecraft modding community, dating back to at least the Minecraft 1.12 era.
 
-This project builds on that foundation by expanding farmland compatibility and reworking recipe generation and tier-based behavior. Credit for the original work remains with DragonBlak.
+[Mystical Engineering](https://github.com/DragonBlak/Mystical-Engineering), developed by **DragonBlak**, served as an early inspiration for Mystical Cloched Seeds on Minecraft 1.21.1.
 
-### Minecraft Attribution
+Mystical Cloched Seeds has since evolved in its own direction, introducing its own architecture, balancing mechanics, configuration system, specialized farmlands, diagnostic tools, and gameplay features.
 
-Minecraft and its original assets are the intellectual property of Mojang Studios and Microsoft.
+Special thanks to:
 
-Mystical Cloched Seeds is an independent, unofficial community project and is not affiliated with, endorsed by, or approved by Mojang Studios or Microsoft.
+- **BluSunrize** and the Immersive Engineering contributors.
+- **BlakeBr0** and the Mystical Agriculture and Mystical Agradditions contributors.
+- **DragonBlak**, for the inspiration provided by Mystical Engineering.
+- The Minecraft modding community, whose earlier compatibility projects helped establish and expand these integrations over the years.
 
-The custom Essence Farmland textures included in this project were independently created and do not incorporate Minecraft's original texture artwork.
+Existing copyright and license notices are preserved where applicable.
 
 ## License
 
-The project's source code is distributed under the [MIT License](LICENSE), retaining the original attribution and copyright notices.
+Source code is distributed under the [MIT License](LICENSE), retaining the original attribution and copyright notices.
 
 Copyright © 2025 DragonBlak and © 2026 Brenno Coelho (DonCoelho).
 
-Third-party intellectual property remains subject to the rights and terms of its respective owners.
-
-For additional information, see the [Minecraft EULA](https://www.minecraft.net/en-us/eula) and [Minecraft Usage Guidelines](https://www.minecraft.net/en-us/usage-guidelines).
+Third-party intellectual property remains subject to its respective rights and terms. See the [Minecraft EULA](https://www.minecraft.net/en-us/eula) and [Minecraft Usage Guidelines](https://www.minecraft.net/en-us/usage-guidelines).
