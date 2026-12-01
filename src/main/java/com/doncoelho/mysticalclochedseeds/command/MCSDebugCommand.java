@@ -30,6 +30,9 @@ public final class MCSDebugCommand {
                                         .executes(context -> report(context, "Matching MCS recipes",
                                                 RecipeCatalogDiagnostics.dumpTier(context.getSource().getServer(),
                                                         IntegerArgumentType.getInteger(context, "tier"))))))
+                        .then(Commands.literal("regular")
+                                .executes(context -> report(context, "Regular crop recipes logged",
+                                        RecipeCatalogDiagnostics.dumpRegular(context.getSource().getServer()))))
                         .then(Commands.literal("all")
                                 .executes(context -> report(context, "MCS recipes logged",
                                         RecipeCatalogDiagnostics.dumpAll(context.getSource().getServer()))))

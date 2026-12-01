@@ -261,7 +261,8 @@ public final class ServerRecipeUpdater {
             updated++;
         }
 
-        if (updated > 0) {
+        boolean regularChanged = RegularCropRecipes.rebuild(recipes);
+        if (updated > 0 || regularChanged) {
             manager.replaceRecipes(recipes);
         }
 

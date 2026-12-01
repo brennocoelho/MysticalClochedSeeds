@@ -21,6 +21,10 @@ public final class MCSConfig {
 
     public static final ModConfigSpec.BooleanValue OVERRIDE_ESSENCE_DROPS;
 
+    public static final ModConfigSpec.BooleanValue ENABLE_REGULAR_CROPS;
+    public static final ModConfigSpec.IntValue BATCH_MULTIPLIER_PER_TIER;
+    public static final ModConfigSpec.DoubleValue EFFICIENCY_BONUS_PER_TIER;
+
     public static final ModConfigSpec.IntValue[] ESSENCE_DROPS_BY_TIER =
             new ModConfigSpec.IntValue[6];
 
@@ -110,6 +114,18 @@ public final class MCSConfig {
                     .defineInRange("tier" + tier, 1, 1, 16);
         }
 
+        builder.pop();
+
+        builder.push("regularCrops");
+        ENABLE_REGULAR_CROPS = builder
+                .comment("Enable intensive cultivation of supported IE crops on Essence Farmlands.")
+                .define("enableEssenceFarmlandCompatibility", true);
+        BATCH_MULTIPLIER_PER_TIER = builder
+                .comment("Additional original harvests per farmland tier. Batch = 1 + tier * value.")
+                .defineInRange("batchMultiplierPerTier", 1, 1, 3);
+        EFFICIENCY_BONUS_PER_TIER = builder
+                .comment("Linear throughput bonus per tier. Time = original time * batch / (1 + tier * value).")
+                .defineInRange("efficiencyBonusPerTier", 0.10, 0.0, 0.20);
         builder.pop();
 
         SPEC = builder.build();
