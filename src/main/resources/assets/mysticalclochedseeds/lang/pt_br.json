@@ -7,7 +7,8 @@
   "block.mysticalclochedseeds.neutronium_cruxed_farmland": "Terra Cultivável Cruxada de Neutrônio",
   "block.mysticalclochedseeds.nitro_crystal_cruxed_farmland": "Terra Cultivável Cruxada de Cristal de Nitro",
 
-  "tooltip.mysticalclochedseeds.tier": "Tier %s",
+  "tooltip.mysticalclochedseeds.tier": "Tier: %s",
+  "tooltip.mysticalclochedseeds.hold_shift": "Segure %s para mais informações.",
   "tooltip.mysticalclochedseeds.crux_replacement": "Substitui o Crux exigido pela cultura.",
   "tooltip.mysticalclochedseeds.farmland_resistance": "Resistente ao pisoteamento e à desidratação.",
 

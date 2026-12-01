@@ -107,28 +107,48 @@ public class CruxedFarmlandBlock extends FarmBlock {
     ) {
         super.appendHoverText(stack, context, tooltip, flag);
 
+        // Tier information
         tooltip.add(
                 Component.translatable(
-                        "tooltip.mysticalclochedseeds.tier", 6
-                ).withStyle(ChatFormatting.DARK_PURPLE)
+                        "tooltip.mysticalclochedseeds.tier",
+                        Component.literal("6")
+                                .withStyle(ChatFormatting.DARK_PURPLE)
+                ).withStyle(ChatFormatting.GRAY)
         );
 
+        // Farmland specialization
         tooltip.add(
                 Component.translatable(
                         this.getDescriptionId() + ".tooltip"
-                ).withStyle(ChatFormatting.GRAY)
+                ).withStyle(
+                        ChatFormatting.GRAY,
+                        ChatFormatting.ITALIC
+                )
         );
 
-        tooltip.add(
-                Component.translatable(
-                        "tooltip.mysticalclochedseeds.crux_replacement"
-                ).withStyle(ChatFormatting.GRAY)
-        );
+        tooltip.add(Component.empty());
 
-        tooltip.add(
-                Component.translatable(
-                        "tooltip.mysticalclochedseeds.farmland_resistance"
-                ).withStyle(ChatFormatting.GRAY)
-        );
+        // Expanded information
+        if (flag.hasShiftDown()) {
+            tooltip.add(
+                    Component.translatable(
+                            "tooltip.mysticalclochedseeds.crux_replacement"
+                    ).withStyle(ChatFormatting.GRAY)
+            );
+
+            tooltip.add(
+                    Component.translatable(
+                            "tooltip.mysticalclochedseeds.farmland_resistance"
+                    ).withStyle(ChatFormatting.GRAY)
+            );
+        } else {
+            tooltip.add(
+                    Component.translatable(
+                            "tooltip.mysticalclochedseeds.hold_shift",
+                            Component.literal("Shift")
+                                    .withStyle(ChatFormatting.GOLD)
+                    ).withStyle(ChatFormatting.DARK_GRAY)
+            );
+        }
     }
 }

@@ -7,7 +7,8 @@
   "block.mysticalclochedseeds.neutronium_cruxed_farmland": "Neutronium Cruxed Farmland",
   "block.mysticalclochedseeds.nitro_crystal_cruxed_farmland": "Nitro Crystal Cruxed Farmland",
 
-  "tooltip.mysticalclochedseeds.tier": "Tier %s",
+  "tooltip.mysticalclochedseeds.tier": "Tier: %s",
+  "tooltip.mysticalclochedseeds.hold_shift": "Hold %s for more information.",
   "tooltip.mysticalclochedseeds.crux_replacement": "Replaces the required crop crux.",
   "tooltip.mysticalclochedseeds.farmland_resistance": "Resistant to trampling and dehydration.",
 
