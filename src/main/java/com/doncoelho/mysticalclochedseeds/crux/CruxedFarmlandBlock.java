@@ -11,6 +11,13 @@ import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.tags.FluidTags;
 import net.minecraft.world.level.LevelReader;
+import net.minecraft.ChatFormatting;
+import net.minecraft.network.chat.Component;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.TooltipFlag;
+
+import java.util.List;
 
 public class CruxedFarmlandBlock extends FarmBlock {
 
@@ -89,5 +96,59 @@ public class CruxedFarmlandBlock extends FarmBlock {
         }
 
         return false;
+    }
+
+    @Override
+    public void appendHoverText(
+            ItemStack stack,
+            Item.TooltipContext context,
+            List<Component> tooltip,
+            TooltipFlag flag
+    ) {
+        super.appendHoverText(stack, context, tooltip, flag);
+
+        // Tier information
+        tooltip.add(
+                Component.translatable(
+                        "tooltip.mysticalclochedseeds.tier",
+                        Component.literal("6")
+                                .withStyle(ChatFormatting.DARK_PURPLE)
+                ).withStyle(ChatFormatting.GRAY)
+        );
+
+        // Farmland specialization
+        tooltip.add(
+                Component.translatable(
+                        this.getDescriptionId() + ".tooltip"
+                ).withStyle(
+                        ChatFormatting.GRAY,
+                        ChatFormatting.ITALIC
+                )
+        );
+
+        tooltip.add(Component.empty());
+
+        // Expanded information
+        if (flag.hasShiftDown()) {
+            tooltip.add(
+                    Component.translatable(
+                            "tooltip.mysticalclochedseeds.crux_replacement"
+                    ).withStyle(ChatFormatting.GRAY)
+            );
+
+            tooltip.add(
+                    Component.translatable(
+                            "tooltip.mysticalclochedseeds.farmland_resistance"
+                    ).withStyle(ChatFormatting.GRAY)
+            );
+        } else {
+            tooltip.add(
+                    Component.translatable(
+                            "tooltip.mysticalclochedseeds.hold_shift",
+                            Component.literal("Shift")
+                                    .withStyle(ChatFormatting.GOLD)
+                    ).withStyle(ChatFormatting.DARK_GRAY)
+            );
+        }
     }
 }

@@ -16,17 +16,33 @@ public final class ClocheCalculator {
     // ===================== TIME =====================
 
     public static int calculateTime(int seedTier, int farmlandTier) {
-        int base = ClocheConstants.BASE_TIME_TICKS;
+        return calculateTime(
+                seedTier,
+                farmlandTier,
+                ClocheConstants.BASE_TIME_TICKS
+        );
+    }
+
+    public static int calculateTime(
+            int seedTier,
+            int farmlandTier,
+            int baseTimeTicks
+    ) {
         int diff = farmlandTier - seedTier;
 
         if (diff < 0) {
-            return base + (Math.abs(diff) * ClocheConstants.PENALTY_PER_TIER_TICKS);
+            return baseTimeTicks
+                    + Math.abs(diff) * ClocheConstants.PENALTY_PER_TIER_TICKS;
         }
 
         int reduction = getReductionForDiff(diff);
-        int time = Math.round(base * (1.0f - reduction / 100.0f));
-        return Math.max(1, time);
+
+        return Math.max(
+                1,
+                Math.round(baseTimeTicks * (1.0f - reduction / 100.0f))
+        );
     }
+
 
     private static int getReductionForDiff(int diff) {
         return switch (diff) {
@@ -77,20 +93,39 @@ public final class ClocheCalculator {
      *   diff 3 -> 2x guaranteed + 50% chance of +1x
      *   diff 4 -> 3x guaranteed
      */
-    public static InferiumOutput calculateInferiumOutput(int seedTier, int farmlandTier) {
-        int base = ClocheConstants.INFERIUM_BASE_OUTPUT;
+    public static InferiumOutput calculateInferiumOutput(
+            int seedTier,
+            int farmlandTier
+    ) {
+        return calculateInferiumOutput(
+                seedTier,
+                farmlandTier,
+                ClocheConstants.INFERIUM_BASE_OUTPUT
+        );
+    }
+
+    public static InferiumOutput calculateInferiumOutput(
+            int seedTier,
+            int farmlandTier,
+            int base
+    ) {
         int diff = farmlandTier - seedTier;
 
         if (diff <= 0) {
-            // Same tier, vanilla, or lower: no output bonus.
             return new InferiumOutput(base, 0.0f);
         }
 
-        float bonusTotal = base * (ClocheConstants.INFERIUM_BONUS_PER_TIER_PERCENT / 100.0f) * diff;
+        float bonusTotal = base
+                * (ClocheConstants.INFERIUM_BONUS_PER_TIER_PERCENT / 100.0f)
+                * diff;
+
         int guaranteedBonus = (int) Math.floor(bonusTotal);
         float fraction = bonusTotal - guaranteedBonus;
 
-        return new InferiumOutput(base + guaranteedBonus, fraction);
+        return new InferiumOutput(
+                base + guaranteedBonus,
+                fraction
+        );
     }
 
     /**

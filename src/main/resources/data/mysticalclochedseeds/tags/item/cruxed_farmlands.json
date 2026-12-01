@@ -1,0 +1,29 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "mysticalclochedseeds:nether_star_cruxed_farmland",
+      "required": false
+    },
+    {
+      "id": "mysticalclochedseeds:dragon_egg_cruxed_farmland",
+      "required": false
+    },
+    {
+      "id": "mysticalclochedseeds:gaia_spirit_cruxed_farmland",
+      "required": false
+    },
+    {
+      "id": "mysticalclochedseeds:awakened_draconium_cruxed_farmland",
+      "required": false
+    },
+    {
+      "id": "mysticalclochedseeds:neutronium_cruxed_farmland",
+      "required": false
+    },
+    {
+      "id": "mysticalclochedseeds:nitro_crystal_cruxed_farmland",
+      "required": false
+    }
+  ]
+}
